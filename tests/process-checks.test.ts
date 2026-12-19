@@ -96,7 +96,7 @@ describe("checkGoogleMeet", () => {
 	});
 
 	it("passes a timeout", async () => {
-		const exec = vi.fn<Parameters<ExecFileFn>, void>((_f, _a, _o, cb) => cb(null, "false", ""));
+		const exec = vi.fn<(...args: Parameters<ExecFileFn>) => void>((_f, _a, _o, cb) => cb(null, "false", ""));
 		await checkGoogleMeet(exec as unknown as ExecFileFn);
 		expect(exec.mock.calls[0]?.[2].timeout).toBeGreaterThan(0);
 	});
