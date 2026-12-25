@@ -13,9 +13,21 @@ updates:
       npm:
         patterns: ["*"]
     ignore:
-      # eslint は eslint-plugin-obsidianmd 0.1.9 が持ち込む 9 系。
-      # @eslint/js 10 は eslint 10 を peer に求めるので、上げると npm ci が ERESOLVE で落ちる
+      # eslint まわりは eslint-plugin-obsidianmd 0.1.9 に合わせて固定している。
+      # 1 つだけ上げると npm ci か lint が落ちるので、上げるときは手でまとめて上げる
+      # @eslint/js 10 は eslint 10 を peer に求める（eslint は obsidianmd が持ち込む 9 系）
       - dependency-name: "@eslint/js"
+      - dependency-name: "eslint-plugin-obsidianmd"
+      # 8.76 は新しいルールが今のコードを指摘して lint が落ちる
+      - dependency-name: "typescript-eslint"
+      # typescript-eslint 8.35.1 は typescript 5.9 未満しか受け付けない
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # 26 は build で Array.at が型エラーになる。vitest 5 は新しい @types/node を求める
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vitest"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directories:
       - "/"
