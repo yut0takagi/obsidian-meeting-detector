@@ -12,6 +12,10 @@ updates:
     groups:
       npm:
         patterns: ["*"]
+    ignore:
+      # eslint は eslint-plugin-obsidianmd 0.1.9 が持ち込む 9 系。
+      # @eslint/js 10 は eslint 10 を peer に求めるので、上げると npm ci が ERESOLVE で落ちる
+      - dependency-name: "@eslint/js"
   - package-ecosystem: "github-actions"
     directories:
       - "/"
